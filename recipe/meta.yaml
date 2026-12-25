@@ -1,26 +1,27 @@
 {% set name = "Flask-SimpleLDAP" %}
-{% set version = "2.0.0" %}
+{% set version = "3.0.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: "{{ name|lower }}"
   version: "{{ version }}"
 
 source:
-  url: "https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz"
-  sha256: d829f8163bae6d61d841707fa8a88bdcaae4862332c1acc13864b24ca82eaf25
+  url: "https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') | lower }}-{{ version }}.tar.gz"
+  sha256: 40dca00bbcc6abc277c1fc87e020025168f6343e01ff13c71d6daa6e90c9aa06
 
 build:
-  number: 1
+  number: 0
   script: "{{ PYTHON }} -m pip install . -vv"
   noarch: python
 
 requirements:
   host:
     - pip
-    - setuptools
+    - hatchling
     - python {{ python_min }}
   run:
-    - flask >=2.2.5
+    - flask >=3.0.3
     - python >={{ python_min }}
     - python-ldap >=3.0.0
 
